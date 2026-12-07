@@ -128,3 +128,25 @@ ver `DECISIONS.md` do proprio vistoria-dominio.
 - command `tdd`: entra com a primeira task de feature nova
 - agent `revisor`: esperar a primeira revisao que polua a sessao
 - skill de sincronizacao: a area fica no app, nao neste repositorio
+
+## Regras da casa extraidas para vistoria-harness
+
+Antes de extrair, uma auditoria dos dois harnesses (web e app) achou o que
+nenhum teste acusava: os dois hooks deste projeto nunca rodaram (o
+settings.json punha "command" direto no item do evento, sem o array
+"hooks", e o Claude Code ignorava com o aviso "matcher ignored"); o
+mesmo codigo AR-02 com significados diferentes no web e no app; a skill
+formulario-de-feature prometendo que o check verificava as paginas, quando
+a guarda so olha src/components/; e o command novo-componente com um campo
+"argumentos" que o Claude Code nao reconhece (o certo e argument-hint).
+
+Corrigido: hooks no formato oficial, com scripts que leem o evento pela
+entrada padrao; o Stop sai com 2 quando o check falha. A Constitution, as
+regras de dano, dominio e qualidade e o hook Stop passaram para o
+repositorio vistoria-harness, importado pelo CLAUDE.md. AR-02 virou regra
+da casa ("a interface nao acessa a fonte de dados diretamente"), com a
+projecao de cada projeto no RULES.md dele. Este projeto ficou com o hook de
+formatacao, que depende do Prettier daqui.
+
+Pendente (QC-02): VistoriasPage tem cerca de 180 linhas (25 a 206), sem
+justificativa. Registrado como divida, nao corrigido nesta extracao.

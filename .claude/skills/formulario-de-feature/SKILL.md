@@ -43,8 +43,9 @@ repete ao montar essa tela.
 
 ## Armadilhas
 
-- Chamar `services/` ou `fetch` direto na página viola a AR-02. Os dados
-  entram só pelo hook de `features/`.
+- Chamar `fetch` ou a API de `services/` direto na página viola a AR-02.
+  Os dados entram só pelo hook de `features/`. Importar função pura (como
+  `progresso`) não é acesso a dados e é permitido.
 - Dois `onSuccess` existem por design: o do hook (invalida a query) e o da
   chamada de `mutate` (limpa o formulário). Confundir os dois é o erro mais
   comum — o sintoma é a lista atualizando mas o campo continuando preenchido,
@@ -54,8 +55,9 @@ repete ao montar essa tela.
 
 ## Como verificar
 
-npm test — cada feature tem teste de service cobrindo a regra de domínio
-correspondente (ver `services/*.test.ts`).
+npm test — a regra de domínio é testada no pacote `vistoria-dominio`; aqui
+fica o smoke test em `services/vistorias.test.ts`.
 
-npm run check — garante que a página não importa de `services/` nem chama
-`fetch` direto (AR-02).
+npm run check — tipos, lint e a guarda da AR-02, que olha só
+`src/components/`. O que a página importa não é verificado por script:
+confira na revisão.

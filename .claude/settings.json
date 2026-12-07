@@ -11,7 +11,7 @@
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/verificar.mjs\"" }
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/../vistoria-harness/hooks/verificar.mjs\"" }
         ]
       }
     ]

@@ -1,7 +1,7 @@
 ---
 description: Cria um componente novo com a estrutura padrao do projeto
   (arquivo, index, teste com renderizacao e estado vazio quando aplicavel).
-argumentos: nome do componente, e o que ele faz em uma frase
+argument-hint: nome do componente, e o que ele faz em uma frase
 ---
 
 Crie o componente $ARGUMENTS seguindo exatamente a estrutura deste projeto:

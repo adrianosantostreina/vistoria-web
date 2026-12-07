@@ -51,7 +51,12 @@ O binario do SQLite nao e versionado: `predev` e `prebuild` copiam
 sql-wasm-browser.wasm de node_modules para public/. Sao dois arquivos com
 nomes diferentes (Node x navegador) — ver scripts/preparar-sqlite.mjs.
 
-As regras inquebraveis do projeto estao em `docs/spec/CONSTITUTION.md`.
+As regras da casa valem para todos os projetos do sistema e vem do
+repositorio vistoria-harness, clonado ao lado deste:
+
+@../vistoria-harness/RULES.md
+
+A Constitution completa esta em `../vistoria-harness/CONSTITUTION.md`.
 Nao copie o conteudo dela para ca — consulte a fonte.
 
 ## Decisoes em aberto
